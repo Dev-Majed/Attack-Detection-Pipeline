@@ -1,0 +1,57 @@
+{
+    "generated_at": "2026-02-06T17:43:41.559983",
+    "pcap_file": "captured_traffic.pcapng",
+    "alerts": [
+        {
+            "type": "PORT_SCAN",
+            "severity": "MEDIUM",
+            "risk_score": 6,
+            "source": "127.0.0.1",
+            "time": "2026-02-06T17:19:17.060687",
+            "details": {
+                "description": "Multiple TCP destination ports contacted within the capture (reconnaissance behavior).",
+                "ports_scanned_count": 12,
+                "ports_scanned": [
+                    80,
+                    135,
+                    445,
+                    5000,
+                    49983,
+                    49984,
+                    49985,
+                    49986,
+                    58114,
+                    58115,
+                    58116,
+                    58117
+                ]
+            },
+            "response_action": "REVIEW_FIREWALL_RULES_SIMULATION"
+        },
+        {
+            "type": "BRUTE_FORCE",
+            "severity": "HIGH",
+            "risk_score": 9,
+            "source": "127.0.0.1",
+            "time": "2026-02-06T17:21:22.441836",
+            "details": {
+                "description": "Repeated HTTP POST requests to /login detected (credential attack pattern).",
+                "attempts": 4,
+                "target": "/login"
+            },
+            "response_action": "BLOCK_IP_SIMULATION"
+        }
+    ],
+    "timeline": [
+        {
+            "phase": "Reconnaissance",
+            "event": "Port scanning detected",
+            "time": "2026-02-06T17:19:17.060687"
+        },
+        {
+            "phase": "Credential Attack",
+            "event": "Brute force detected",
+            "time": "2026-02-06T17:21:22.441836"
+        }
+    ]
+}
